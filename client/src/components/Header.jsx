@@ -9,7 +9,11 @@ const Header = () => {
     { name: 'HOME', path: '/' },
     { name: 'PLANNER', path: '/plan-trip' },
     { name: 'MY TRIPS', path: '/dashboard' },
-    { name: 'PROFILE', path: '/profile' }
+    { name: 'PROFILE', path: '/profile' },
+    {name: 'CHECKLIST',path: '/checklist'},
+    {name: 'TRIPNOTES',path: '/trip-notes'},
+    { name: 'COMMUNITY', path: '/shared-itinerary' },
+    { name: 'BUDGET', path: '/budget' },
   ];
 
   return (
