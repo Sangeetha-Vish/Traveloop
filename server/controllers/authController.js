@@ -97,3 +97,37 @@ exports.login = async (req, res) => {
     res.status(500).json({ errors: [{ msg: `Server error: ${err.message}` }] });
   }
 };
+
+exports.getProfile = async (req, res) => {
+  try {
+    const userResult = await db.query(
+      'SELECT id, first_name, last_name, email, phone_number, city, additional_info, created_at FROM users WHERE id = $1',
+      [req.user.id]
+    );
+
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ msg: 'User not found' });
+    }
+
+    res.json(userResult.rows[0]);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+};
+
+exports.updateProfile = async (req, res) => {
+  const { first_name, last_name, phone_number, city, additional_info } = req.body;
+
+  try {
+    const updateResult = await db.query(
+      'UPDATE users SET first_name = $1, last_name = $2, phone_number = $3, city = $4, additional_info = $5 WHERE id = $6 RETURNING id, first_name, last_name, email, phone_number, city, additional_info, created_at',
+      [first_name, last_name, phone_number, city, additional_info, req.user.id]
+    );
+
+    res.json(updateResult.rows[0]);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+};

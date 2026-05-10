@@ -62,31 +62,34 @@ const SharedItinerary = () => {
   };
 
   const handleMediaUpload = (placeId, file) => {
-  const url = URL.createObjectURL(file);
+    if (!file) return;
 
-  setPlaces(prev => {
-    const updated = prev.map(p =>
-      p.id === placeId
-        ? {
-            ...p,
-            media: [
-              ...p.media,
-              {
-                type: file.type.startsWith("video") ? "video" : "image",
-                url
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64String = reader.result;
+      
+      setPlaces(prev => {
+        const updated = prev.map(p =>
+          p.id === placeId
+            ? {
+                ...p,
+                media: [
+                  ...p.media,
+                  {
+                    type: file.type.startsWith("video") ? "video" : "image",
+                    url: base64String
+                  }
+                ]
               }
-            ]
-          }
-        : p
-    );
+            : p
+        );
 
-    // ⚠️ WARNING: only metadata stored
-    // objectURL will NOT survive refresh
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-
-    return updated;
-  });
-};
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        return updated;
+      });
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleCopy = () => {
     navigator.clipboard.writeText(window.location.href);

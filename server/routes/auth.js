@@ -1,6 +1,7 @@
 const express = require('express');
 const { check } = require('express-validator');
-const { register, login } = require('../controllers/authController');
+const { register, login, getProfile, updateProfile } = require('../controllers/authController');
+const auth = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -29,5 +30,15 @@ router.post(
   ],
   login
 );
+
+// @route   GET api/auth/profile
+// @desc    Get user profile
+// @access  Private
+router.get('/profile', auth, getProfile);
+
+// @route   PUT api/auth/profile
+// @desc    Update user profile
+// @access  Private
+router.put('/profile', auth, updateProfile);
 
 module.exports = router;

@@ -10,12 +10,22 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('token') || null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (token) {
-      setLoading(false);
-    } else {
-      setLoading(false);
+  const loadUser = async () => {
+    if (localStorage.getItem('token')) {
+      try {
+        const res = await api.get('/auth/profile');
+        setUser(res.data);
+      } catch (err) {
+        localStorage.removeItem('token');
+        setToken(null);
+        setUser(null);
+      }
     }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadUser();
   }, [token]);
 
   const login = async (email, password) => {
@@ -23,7 +33,7 @@ export const AuthProvider = ({ children }) => {
       const res = await api.post('/auth/login', { email, password });
       localStorage.setItem('token', res.data.token);
       setToken(res.data.token);
-      setUser(res.data.user);
+      // loadUser will trigger due to token change
       return { success: true };
     } catch (err) {
       const errorMsg = err.response?.data?.errors?.[0]?.msg || (typeof err.response?.data === 'string' ? err.response.data : 'Login failed');
@@ -36,10 +46,21 @@ export const AuthProvider = ({ children }) => {
       const res = await api.post('/auth/register', userData);
       localStorage.setItem('token', res.data.token);
       setToken(res.data.token);
-      setUser(res.data.user);
+      // loadUser will trigger due to token change
       return { success: true };
     } catch (err) {
       const errorMsg = err.response?.data?.errors?.[0]?.msg || (typeof err.response?.data === 'string' ? err.response.data : 'Registration failed');
+      return { success: false, msg: errorMsg };
+    }
+  };
+
+  const updateUser = async (profileData) => {
+    try {
+      const res = await api.put('/auth/profile', profileData);
+      setUser(res.data);
+      return { success: true };
+    } catch (err) {
+      const errorMsg = err.response?.data?.msg || 'Update failed';
       return { success: false, msg: errorMsg };
     }
   };
@@ -51,7 +72,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, token, loading, login, register, logout, updateUser }}>
       {!loading && children}
     </AuthContext.Provider>
   );

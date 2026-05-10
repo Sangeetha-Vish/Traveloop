@@ -6,7 +6,7 @@ const Header = () => {
   const { user } = useAuth();
 
   const navItems = [
-    { name: 'HOME', path: '/' },
+    { name: 'HOME', path: '/landing' },
     { name: 'PLANNER', path: '/plan-trip' },
     { name: 'MY TRIPS', path: '/dashboard' },
     { name: 'PROFILE', path: '/profile' },

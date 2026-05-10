@@ -21,36 +21,32 @@ import TripSummary from './pages/TripSummary';
 import Profile from './pages/Profile';
 import Checklist from './pages/Checklist';
 import TripNotes from './pages/TripNotes';
+import SharedItinerary from './pages/SharedItinerary';
+import Budget from './pages/Budget';
 
-
-// Separate component for routes
+// Separate component for routes logic
 function AppContent() {
   const location = useLocation();
 
-  // Hide header on login/register pages
-  const hideHeader =
-    location.pathname === '/login' ||
-    location.pathname === '/register';
+  // Define paths where the Header should be hidden
+  // We include '/' because it is now our primary login entry point
+  const authPaths = ['/login', '/register', '/'];
+  const hideHeader = authPaths.includes(location.pathname);
 
   return (
     <>
-      {/* Header only inside app pages */}
+      {/* Header only rendered if not on Auth pages */}
       {!hideHeader && <Header />}
 
       <Routes>
+        {/* 1. Default Route: Now renders Login directly */}
+        <Route path="/" element={<Login />} />
 
-        {/* Default Route */}
-        <Route
-          path="/"
-          element={<Navigate to="/login" replace />}
-        />
-
-        {/* Auth Pages */}
-        <Route path="/login" element={<Login />} />
-
+        {/* 2. Auth Pages */}
+        <Route path="/login" element={<Navigate to="/" replace />} />
         <Route path="/register" element={<Register />} />
 
-        {/* Dashboard */}
+        {/* 3. Protected App Routes */}
         <Route
           path="/dashboard"
           element={
@@ -60,7 +56,15 @@ function AppContent() {
           }
         />
 
-        {/* Plan Trip */}
+        <Route
+          path="/landing"
+          element={
+            <ProtectedRoute>
+              <Landing />
+            </ProtectedRoute>
+          }
+        />
+
         <Route
           path="/plan-trip"
           element={
@@ -70,7 +74,6 @@ function AppContent() {
           }
         />
 
-        {/* Itinerary */}
         <Route
           path="/itinerary/:id"
           element={
@@ -80,7 +83,6 @@ function AppContent() {
           }
         />
 
-        {/* Trip Summary */}
         <Route
           path="/trip-summary/:id"
           element={
@@ -90,7 +92,6 @@ function AppContent() {
           }
         />
 
-        {/* Profile */}
         <Route
           path="/profile"
           element={
@@ -100,7 +101,6 @@ function AppContent() {
           }
         />
 
-        {/* Checklist */}
         <Route
           path="/checklist"
           element={
@@ -110,7 +110,6 @@ function AppContent() {
           }
         />
 
-        {/* Trip Notes */}
         <Route
           path="/trip-notes"
           element={
@@ -120,25 +119,35 @@ function AppContent() {
           }
         />
 
-        {/* Landing Page */}
         <Route
-          path="/landing"
-          element={<Landing />}
+          path="/shared-itinerary"
+          element={
+            <ProtectedRoute>
+              <SharedItinerary />
+            </ProtectedRoute>
+          }
         />
 
-        {/* Catch All */}
+        <Route
+          path="/budget"
+          element={
+            <ProtectedRoute>
+              <Budget />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* 4. Catch-All: Redirects any unknown URL to dashboard */}
         <Route
           path="*"
-          element={<Navigate to="/login" replace />}
+          element={<Navigate to="/dashboard" replace />}
         />
-
       </Routes>
     </>
   );
 }
 
-
-// Main App
+// Main App Wrapper
 function App() {
   return (
     <AuthProvider>

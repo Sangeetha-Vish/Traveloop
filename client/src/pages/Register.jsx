@@ -39,7 +39,7 @@ const Register = () => {
 
     const result = await register(formData);
     if (result.success) {
-      navigate('/dashboard');
+      navigate('/landing');
     } else {
       setError(result.msg);
       setIsShaking(true);
@@ -47,99 +47,117 @@ const Register = () => {
     }
   };
 
-  const inputClasses = "w-full bg-editorial-cream border border-editorial-gray rounded-none px-4 py-3 focus:outline-none focus:border-editorial-ink transition-colors placeholder-editorial-gray/60";
+  const inputClasses = "w-full bg-white/5 border border-white/10 rounded-sm px-4 py-3 focus:outline-none focus:border-white/40 focus:bg-white/10 transition-all placeholder-white/20 text-white text-sm font-light tracking-wide";
 
   return (
-    <div className="flex min-h-screen bg-editorial-cream text-editorial-ink">
+    <div className="flex min-h-screen bg-[#050505] text-white font-sans selection:bg-white/20">
       {/* Left Side - Image */}
-      <div className="hidden lg:flex lg:w-5/12 relative bg-editorial-cream">
-        <img
-          src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2000&auto=format&fit=crop"
-          alt="Aviation view"
-          className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-90"
+      <div className="hidden lg:flex lg:w-5/12 relative overflow-hidden">
+        <motion.img
+          initial={{ scale: 1.1, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 2.5, ease: "easeOut" }}
+          src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2000&auto=format&fit=crop"
+          alt="Premium Forest"
+          className="absolute inset-0 w-full h-full object-cover grayscale-[40%] hover:grayscale-0 transition-all duration-1000"
         />
-        <div className="absolute inset-0 bg-amber-900/10 mix-blend-overlay" />
-        <div className="relative z-10 flex flex-col justify-end p-16 w-full pb-24">
-          <h1 className="text-6xl font-bold tracking-tight mb-4 text-editorial-cream">Start Your Journey.</h1>
-          <p className="text-xl text-editorial-cream/90 font-serif">Create an account to start planning your dream trips today.</p>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
+        
+        <div className="relative z-10 flex flex-col justify-between p-16 w-full h-full">
+           <div className="flex items-center gap-3">
+             <div className="w-10 h-10 border border-white/20 flex items-center justify-center backdrop-blur-md">
+                <Plane className="w-5 h-5 text-white" />
+             </div>
+             <span className="text-xl font-bold tracking-[0.3em] uppercase">Traveloop</span>
+          </div>
+
+          <div>
+            <h2 className="text-5xl font-serif font-black tracking-tighter leading-none mb-6">Join the <br /><span className="italic font-normal">Expedition.</span></h2>
+            <p className="text-white/60 font-light tracking-wide max-w-xs">Register your credentials to unlock curated global experiences.</p>
+          </div>
+
+          <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-white/40">
+             Traveloop Global Access
+          </div>
         </div>
       </div>
 
       {/* Right Side - Form */}
-      <div className="w-full lg:w-7/12 flex items-center justify-center p-8 sm:p-12 lg:p-24 overflow-y-auto">
+      <div className="w-full lg:w-7/12 flex items-center justify-center p-8 sm:p-12 lg:p-20 overflow-y-auto bg-[#0a0a0a] border-l border-white/5">
         <motion.div
-          className="w-full max-w-2xl"
-          animate={isShaking ? { x: [-10, 10, -10, 10, 0] } : {}}
-          transition={{ duration: 0.4 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="w-full max-w-xl"
         >
-          <div className="flex items-center gap-3 mb-12">
-            <Plane className="w-8 h-8 text-editorial-ink" />
-            <span className="text-2xl font-bold tracking-tight">TRAVELOOP</span>
+          <div className="mb-10">
+            <h2 className="text-3xl font-serif font-bold tracking-tight mb-2 italic">Register</h2>
+            <p className="text-white/40 font-light text-sm tracking-wide">Provide your details to initiate your profile.</p>
           </div>
 
-          <h2 className="text-4xl font-bold tracking-tight mb-3">Create Account</h2>
-          <p className="text-editorial-gray mb-10 text-lg">Enter your details to get started.</p>
-
           {error && (
-            <div className="mb-6 p-4 border border-editorial-ink bg-red-50 text-red-800 rounded-none text-sm font-medium">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="mb-8 p-4 border border-red-500/20 bg-red-500/5 text-red-400 text-xs font-medium tracking-wide uppercase text-center"
+            >
               {error}
-            </div>
+            </motion.div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-editorial-ink">First Name</label>
-                <input type="text" name="first_name" value={formData.first_name} onChange={handleChange} className={inputClasses} placeholder="John" />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-editorial-ink">Last Name</label>
-                <input type="text" name="last_name" value={formData.last_name} onChange={handleChange} className={inputClasses} placeholder="Doe" />
-              </div>
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-2">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">First Name</label>
+              <input type="text" name="first_name" value={formData.first_name} onChange={handleChange} className={inputClasses} placeholder="First Name" />
+            </div>
+            <div className="space-y-2">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">Last Name</label>
+              <input type="text" name="last_name" value={formData.last_name} onChange={handleChange} className={inputClasses} placeholder="Last Name" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-editorial-ink">Email Address</label>
-                <input type="email" name="email" value={formData.email} onChange={handleChange} className={inputClasses} placeholder="john@example.com" />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-editorial-ink">Phone Number</label>
-                <input type="tel" name="phone" value={formData.phone} onChange={handleChange} className={inputClasses} placeholder="+1 (555) 000-0000" />
-              </div>
+            <div className="space-y-2">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">Email</label>
+              <input type="email" name="email" value={formData.email} onChange={handleChange} className={inputClasses} placeholder="email@example.com" />
+            </div>
+            <div className="space-y-2">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">Phone</label>
+              <input type="tel" name="phone" value={formData.phone} onChange={handleChange} className={inputClasses} placeholder="Phone Number" />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-editorial-ink">City</label>
-                <input type="text" name="city" value={formData.city} onChange={handleChange} className={inputClasses} placeholder="New York" />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-editorial-ink">Password</label>
-                <input type="password" name="password" value={formData.password} onChange={handleChange} className={inputClasses} placeholder="••••••••" />
-              </div>
+            <div className="space-y-2">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">City</label>
+              <input type="text" name="city" value={formData.city} onChange={handleChange} className={inputClasses} placeholder="Primary City" />
+            </div>
+            <div className="space-y-2">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">Key</label>
+              <input type="password" name="password" value={formData.password} onChange={handleChange} className={inputClasses} placeholder="Minimum 8 chars" />
             </div>
 
-            <div>
-              <label className="block text-sm font-semibold mb-2 text-editorial-ink">Additional Info</label>
-              <textarea name="additional_info" value={formData.additional_info} onChange={handleChange} rows="3" className={inputClasses} placeholder="Any travel preferences?"></textarea>
+            <div className="md:col-span-2 space-y-2">
+              <label className="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/30 ml-1">Preferences</label>
+              <textarea name="additional_info" value={formData.additional_info} onChange={handleChange} rows="2" className={inputClasses} placeholder="Travel style, allergies, etc."></textarea>
             </div>
 
-            <button
-              type="submit"
-              disabled={!isFormValid}
-              className="w-full bg-editorial-ink hover:bg-black text-editorial-cream font-bold tracking-tight py-4 rounded-none transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-8 text-lg"
-            >
-              Sign Up
-            </button>
+            <div className="md:col-span-2 pt-4">
+              <button
+                type="submit"
+                disabled={!isFormValid}
+                className="w-full bg-white text-black font-black uppercase text-[11px] tracking-[0.3em] py-5 rounded-none hover:bg-black hover:text-white hover:border hover:border-white transition-all duration-500 disabled:opacity-20 disabled:cursor-not-allowed group flex items-center justify-center gap-3"
+              >
+                Create Account
+                <div className="w-1 h-1 bg-black group-hover:bg-white rounded-full transition-colors" />
+              </button>
+            </div>
           </form>
 
-          <p className="mt-8 text-center text-editorial-gray font-medium">
-            Already have an account?{' '}
-            <Link to="/login" className="text-editorial-ink font-bold hover:underline">
-              Sign in
-            </Link>
-          </p>
+          <div className="mt-10 text-center">
+            <p className="text-white/30 text-[10px] font-bold tracking-[0.2em] uppercase">
+              Already have access?{' '}
+              <Link to="/login" className="text-white hover:underline underline-offset-4">
+                Sign In
+              </Link>
+            </p>
+          </div>
         </motion.div>
       </div>
     </div>
